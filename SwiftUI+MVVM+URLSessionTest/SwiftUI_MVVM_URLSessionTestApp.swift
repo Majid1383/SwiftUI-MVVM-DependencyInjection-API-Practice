@@ -11,7 +11,9 @@ import SwiftUI
 struct SwiftUI_MVVM_URLSessionTestApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+       let service = PostService()
+            let viewModel = PostViewModel(postService: service)
+            PostListView(viewModel: viewModel)
         }
     }
 }
